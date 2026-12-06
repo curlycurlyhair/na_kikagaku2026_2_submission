@@ -1,0 +1,2 @@
+# na_kikagaku2026_2_submission
+AIを活用した植物の病害判定アプリケーション
