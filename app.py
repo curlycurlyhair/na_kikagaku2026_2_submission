@@ -7,7 +7,7 @@ import streamlit as st
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from download_model import ensure_model
-from model import Classifier
+from model import Classifier, INFERENCE_METHOD, MODEL_ID, TRAINING_DATASET
 
 st.set_page_config(page_title="農作物の健康チェック", page_icon="🌿", layout="wide")
 
@@ -28,6 +28,12 @@ with st.sidebar:
         "モモ、ピーマン、ジャガイモ、ラズベリー、ダイズ、カボチャ、イチゴ、トマト"
     )
     st.caption("PlantVillage MobileNetV2｜PyTorch・Transformers｜14作物・38クラス")
+
+with st.expander("学習データセット・モデル・推論方法"):
+    st.write(f"**学習データセット**　{TRAINING_DATASET}")
+    st.write(f"**学習済みモデル**　{MODEL_ID}")
+    st.write(f"**推論方法**　{INFERENCE_METHOD}")
+    st.write("推論の入力はアップロードした画像1枚です。上位3候補を表示します。")
 
 image_column, result_column = st.columns(2, gap="large")
 with image_column:

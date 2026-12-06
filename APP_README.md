@@ -33,3 +33,12 @@ python -m streamlit run app.py --server.address 127.0.0.1
 [公開学習済みMobileNetV2](https://huggingface.co/linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification)
 を再利用しています。本プロジェクトでの追加学習は行っていません。
 学習データと学習条件はモデルカードに記載されています。圃場での分類精度は未検証です。
+
+## 画像1枚をコマンドで分類
+
+```sh
+python model.py leaf.jpg
+```
+
+元モデルの学習データセット、モデル名、推論方法、上位3候補を表示します。
+`leaf.jpg` を手元の葉画像のパスに置き換えてください。

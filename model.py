@@ -1,13 +1,19 @@
 """PyTorch と Transformers によるサーバー内の画像分類。"""
 
+import argparse
 import json
 from pathlib import Path
 
 import torch
-from PIL import Image
+from PIL import Image, ImageOps
 from transformers import AutoImageProcessor, AutoModelForImageClassification
 
-from download_model import MODEL_DIR
+from download_model import MODEL_DIR, ensure_model
+
+
+TRAINING_DATASET = "New Plant Diseases Dataset（PlantVillageのKaggle版）"
+MODEL_ID = "linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification"
+INFERENCE_METHOD = "Transformersで画像を前処理し、PyTorchでサーバーのCPU上で推論"
 
 
 class Classifier:
@@ -36,3 +42,27 @@ class Classifier:
             (self.labels_ja[index], self.labels[index], score)
             for index, score in zip(indices.tolist(), scores.tolist())
         ]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="葉の画像を分類し、モデルと推論方法を表示します。")
+    parser.add_argument("image", type=Path, help="葉の画像ファイル")
+    args = parser.parse_args()
+
+    with Image.open(args.image) as source:
+        image = ImageOps.exif_transpose(source).convert("RGB")
+
+    ensure_model()
+    classifier = Classifier()
+    print(f"学習データセット: {TRAINING_DATASET}")
+    print(f"学習済みモデル: {MODEL_ID}")
+    print(f"モデル構造: MobileNetV2 / {len(classifier.labels)}クラス")
+    print(f"推論方法: {INFERENCE_METHOD}")
+    print("推論処理: model.eval()、torch.no_grad()、model(**inputs)、softmax、Top-3")
+    print("推論入力: 指定した葉画像1枚")
+    for rank, (japanese, english, score) in enumerate(classifier.predict(image), start=1):
+        print(f"{rank}. {japanese} / {english}: {score:.2%}")
+
+
+if __name__ == "__main__":
+    main()
