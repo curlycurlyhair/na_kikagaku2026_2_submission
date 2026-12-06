@@ -27,7 +27,7 @@ with st.sidebar:
         "リンゴ、ブルーベリー、サクランボ、トウモロコシ、ブドウ、オレンジ、"
         "モモ、ピーマン、ジャガイモ、ラズベリー、ダイズ、カボチャ、イチゴ、トマト"
     )
-    st.caption("PlantVillage MobileNetV2｜14作物・38クラス")
+    st.caption("PlantVillage MobileNetV2｜PyTorch・Transformers｜14作物・38クラス")
 
 image_column, result_column = st.columns(2, gap="large")
 with image_column:
@@ -61,7 +61,7 @@ with result_column:
     if analyze:
         st.session_state.pop("prediction", None)
         try:
-            with st.spinner("葉の画像を分析しています。初回はモデルを取得します…"):
+            with st.spinner("葉の画像を分析しています…"):
                 predictions = load_classifier().predict(image)
             st.session_state.prediction = (image_id, predictions)
         except (URLError, OSError):

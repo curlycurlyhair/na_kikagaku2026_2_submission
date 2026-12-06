@@ -1,4 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 streamlit==1.65.0
-onnxruntime==1.23.2
-numpy==2.2.6
 Pillow==12.3.0
+numpy==2.2.6
+torch==2.8.0+cpu; sys_platform == "linux" and platform_machine == "x86_64"
+torch==2.8.0; sys_platform != "linux" or platform_machine != "x86_64"
+transformers==4.57.6
